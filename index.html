@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اليمن العظيمة | تاريخ أمة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --dark-brown: #1a1208;
+            --brown: #2c1f0e;
+            --brown-light: #3d2a15;
+            --cream: #f5e6d3;
+            --cream-dark: #e8d4bc;
+            --terracotta: #a0522d;
+            --deep-red: #8b1a1a;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-brown);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--dark-brown);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loading-screen .logo-text {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            animation: fadeInUp 1s ease forwards;
+        }
+        .loading-screen .sub-text {
+            font-size: 1.1rem;
+            color: var(--cream-dark);
+            margin-top: 15px;
+            letter-spacing: 0.5em;
+            animation: fadeInUp 1s ease 0.5s forwards;
+            opacity: 0;
+        }
+        .loading-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(201,168,76,0.2);
+            margin-top: 40px;
+            border-radius: 2px;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.8s forwards;
+            opacity: 0;
+        }
+        .loading-bar::after {
+            content: '';
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: var(--gold);
+            animation: loadProgress 2s ease-in-out 1s forwards;
+        }
+        @keyframes loadProgress {
+            to { width: 100%; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s ease;
+            background: transparent;
+        }
+        nav.scrolled {
+            background: rgba(26, 18, 8, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+        .nav-logo {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--cream-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                linear-gradient(180deg, rgba(26,18,8,0.3) 0%, rgba(26,18,8,0.8) 60%, rgba(26,18,8,1) 100%),
+                url('https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1920&q=80') center/cover;
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="none" stroke="rgba(201,168,76,0.03)" stroke-width="0.5"/></svg>');
+            background-size: 50px 50px;
+        }
+        .hero-content {
+            position: relative;
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 30px;
+        }
+        .hero-ornament {
+            width: 120px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        .hero-ornament::before,
+        .hero-ornament::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+        .hero-ornament::before { left: -15px; }
+        .hero-ornament::after { right: -15px; }
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s ease 2.5s forwards;
+        }
+        .hero h1 span {
+            display: block;
+            font-size: 0.4em;
+            color: var(--cream);
+            letter-spacing: 0.3em;
+            margin-top: 10px;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--cream-dark);
+            letter-spacing: 0.15em;
+            line-height: 2;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s ease 2.8s forwards;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 3.5s forwards;
+        }
+        .scroll-indicator span {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-light);
+        }
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            position: relative;
+            padding: 120px 5%;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        .section-header h2 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .section-header .ornament-line {
+            width: 80px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto;
+            position: relative;
+        }
+        .section-header .ornament-line::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold);
+            font-size: 0.6rem;
+            background: var(--dark-brown);
+            padding: 0 10px;
+        }
+        .section-header p {
+            color: var(--cream-dark);
+            font-size: 1.1rem;
+            margin-top: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        /* ===== ANCIENT CIVILIZATIONS ===== */
+        .civilizations {
+            background: var(--brown);
+            position: relative;
+            overflow: hidden;
+        }
+        .civilizations::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/819905f653053cfa314f4aba5623e3c0bf5c3175.jpg') center/400px;
+            opacity: 0.03;
+        }
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            transform: translateX(50%);
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 40px 60px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-item:nth-child(odd) {
+            right: 0;
+            text-align: right;
+            padding-left: 60px;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-right: 60px;
+        }
+        .timeline-dot {
+            position: absolute;
+            top: 50px;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 4px solid var(--brown);
+            box-shadow: 0 0 20px rgba(201,168,76,0.4);
+            z-index: 2;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot { left: -10px; }
+        .timeline-item:nth-child(even) .timeline-dot { right: -10px; }
+        .timeline-year {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+        }
+        .timeline-item:nth-child(odd) .timeline-year { left: 60px; }
+        .timeline-item:nth-child(even) .timeline-year { right: 60px; }
+        .timeline-content {
+            background: rgba(44, 31, 14, 0.6);
+            border: 1px solid rgba(201,168,76,0.15);
+            border-radius: 15px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .timeline-content:hover {
+            border-color: rgba(201,168,76,0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .timeline-content h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+        }
+        .timeline-content p {
+            color: var(--cream-dark);
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+        .timeline-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(201,168,76,0.2);
+        }
+
+        /* ===== ARCHITECTURE SECTION ===== */
+        .architecture {
+            background: var(--dark-brown);
+            position: relative;
+        }
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .arch-card {
+            position: relative;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        .arch-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+        .arch-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .arch-card:hover img {
+            transform: scale(1.1);
+        }
+        .arch-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 30px 30px;
+            background: linear-gradient(to top, rgba(26,18,8,0.95) 0%, rgba(26,18,8,0.4) 60%, transparent 100%);
+            transition: all 0.4s ease;
+        }
+        .arch-card:hover .arch-card-overlay {
+            padding-bottom: 40px;
+        }
+        .arch-card h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .arch-card p {
+            color: var(--cream-dark);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.1s;
+        }
+        .arch-card:hover p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .arch-card .location-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(201,168,76,0.15);
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== COFFEE SECTION ===== */
+        .coffee-section {
+            background: linear-gradient(135deg, var(--brown) 0%, var(--dark-brown) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .coffee-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .coffee-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .coffee-text h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+        .coffee-text p {
+            color: var(--cream-dark);
+            line-height: 2;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+        .coffee-highlight {
+            display: inline-block;
+            padding: 15px 30px;
+            background: rgba(201,168,76,0.1);
+            border-right: 3px solid var(--gold);
+            margin: 20px 0;
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+        }
+        .coffee-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+        .coffee-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .coffee-image:hover img {
+            transform: scale(1.05);
+        }
+        .coffee-image::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        /* ===== CULTURE SECTION ===== */
+        .culture {
+            background: var(--dark-brown);
+            position: relative;
+        }
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .culture-item {
+            position: relative;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .culture-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .culture-item:hover img {
+            transform: scale(1.15);
+        }
+        .culture-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 20px;
+            background: linear-gradient(to top, rgba(26,18,8,0.9), transparent);
+            transition: all 0.4s ease;
+        }
+        .culture-item:hover .culture-item-overlay {
+            padding-bottom: 35px;
+        }
+        .culture-item h4 {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+        .culture-item span {
+            font-size: 0.8rem;
+            color: var(--cream-dark);
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== QUOTE SECTION ===== */
+        .quote-section {
+            background: var(--brown);
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+        }
+        .quote-section::before {
+            content: '"';
+            font-family: 'Amiri', serif;
+            font-size: 15rem;
+            color: rgba(201,168,76,0.05);
+            position: absolute;
+            top: -50px;
+            right: 10%;
+            line-height: 1;
+        }
+        .quote-text {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--gold-light);
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .quote-author {
+            font-size: 1rem;
+            color: var(--cream-dark);
+            letter-spacing: 0.2em;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-brown);
+            border-top: 1px solid rgba(201,168,76,0.1);
+            padding: 80px 5% 40px;
+            text-align: center;
+            position: relative;
+        }
+        .footer-ornament {
+            width: 150px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        .footer-ornament::before,
+        .footer-ornament::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 0.7rem;
+        }
+        .footer-ornament::before { left: -10px; }
+        .footer-ornament::after { right: -10px; }
+        .footer-name {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            letter-spacing: 0.1em;
+        }
+        .footer-title {
+            font-size: 1rem;
+            color: var(--cream-dark);
+            letter-spacing: 0.3em;
+            margin-bottom: 40px;
+        }
+        .footer-quote {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+        .footer-bottom {
+            font-size: 0.8rem;
+            color: rgba(245,230,211,0.3);
+            letter-spacing: 0.1em;
+            padding-top: 30px;
+            border-top: 1px solid rgba(201,168,76,0.1);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== PARTICLES ===== */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            50% { transform: translateY(-100vh) translateX(50px); opacity: 0.1; }
+            90% { opacity: 0.3; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .timeline::after { right: 20px; }
+            .timeline-item { width: 100%; left: 0 !important; right: 0 !important; padding: 30px 50px 30px 20px !important; text-align: right !important; }
+            .timeline-item:nth-child(even) .timeline-dot { right: auto; left: -10px; }
+            .timeline-item:nth-child(even) .timeline-year { right: auto; left: 60px; }
+            .coffee-content { grid-template-columns: 1fr; }
+            .culture-grid { grid-template-columns: repeat(2, 1fr); }
+            .architecture-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .culture-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="logo-text">اليمن</div>
+        <div class="sub-text">أرض الحضارات</div>
+        <div class="loading-bar"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-logo">اليمن العظيمة</div>
+        <ul class="nav-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#civilizations">الحضارات</a></li>
+            <li><a href="#architecture">العمارة</a></li>
+            <li><a href="#coffee">القهوة</a></li>
+            <li><a href="#culture">الثقافة</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-ornament"></div>
+            <h1>
+                اليمن العظيمة
+                <span>أرض الحضارات والتاريخ العريق</span>
+            </h1>
+            <p class="hero-subtitle">
+                من ممالك سبأ ومعين وحمير<br>
+                إلى أرض الإيمان والحكمة<br>
+                رحلة عبر آلاف السنين من العظمة
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <span>استكشف التاريخ</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Ancient Civilizations -->
+    <section class="civilizations" id="civilizations">
+        <div class="section-header fade-in">
+            <h2>حضارات اليمن العريقة</h2>
+            <div class="ornament-line"></div>
+            <p>منذ الألفية الثالثة قبل الميلاد، شهدت أرض اليمن ازدهار ممالك عظيمة تركت بصمة خالدة في تاريخ الإنسانية</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2800 ق.م</div>
+                <div class="timeline-content">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.britannica.com/46196e5cbc6f2d45f993b9e5285889c3ca585bf4.jpg" alt="معبد بران" class="timeline-img">
+                    <h3>مملكة سبأ</h3>
+                    <p>أعظم ممالك جنوب الجزيرة العربية، اشتهرت بتجارة البخور واللبان عبر طريق البخور. بنت سد مأرب العظيم، أحد عجائب الهندسة القديمة، وتركت إرثاً حضارياً لا يُنسى.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1200 ق.م</div>
+                <div class="timeline-content">
+                    <h3>مملكة معين</h3>
+                    <p>مملكة تجارية بارزة في وادي الجوف، سيطرت على طرق التجارة بين الجنوب والشمال. اشتهرت بمعابدها ونقوشها المسمارية التي وثقت حضارة متطورة.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">800 ق.م</div>
+                <div class="timeline-content">
+                    <h3>مملكة قتبان</h3>
+                    <p>ازدهرت في وادي بيحان، وعُرفت بزراعتها المتقدمة وتجارتها الواسعة. تركت آثاراً معمارية فريدة تعكس رقي حضارتها.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">400 ق.م</div>
+                <div class="timeline-content">
+                    <h3>مملكة حضرموت</h3>
+                    <p>سيطرت على ساحل المحيط الهندي، وأسست ميناء قناة التاريخي. كانت مركزاً تجارياً حيوياً يربط الشرق بالغرب.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">115 ق.م</div>
+                <div class="timeline-content">
+                    <h3>مملكة حمير</h3>
+                    <p>وحّدت اليمن تحت راية واحدة، وبنى ملوكها قصوراً وقلاعاً شامخة. كانت آخر ممالك اليمن الكبرى قبل الإسلام، وتركت إرثاً ثقافياً عظيماً.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">630 م</div>
+                <div class="timeline-content">
+                    <h3>عهد الإسلام</h3>
+                    <p>أسلم اليمن على يد علي بن أبي طالب، وأصبحت أرض الإيمان والحكمة. ساهم اليمنيون في نشر الإسلام وعلومه عبر العالم.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="architecture" id="architecture">
+        <div class="section-header fade-in">
+            <h2>عمارة اليمن الفريدة</h2>
+            <div class="ornament-line"></div>
+            <p>منازل الطين والطوب المزخرفة التي تحدّت الزمن، شاهدة على إبداع يمني لا يُضاهى</p>
+        </div>
+        <div class="architecture-grid">
+            <div class="arch-card fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/static.wixstatic.com/6c8e16c3d3758331d0ddcc9b21ca520298479826.jpeg" alt="صنعاء القديمة">
+                <div class="arch-card-overlay">
+                    <span class="location-tag">صنعاء</span>
+                    <h3>صنعاء القديمة</h3>
+                    <p>مدينة ألفين عام، تاج العمارة اليمنية التقليدية. منازلها الطينية المزخرفة بألوانها الدافئة تروي قصة حضارة عريقة.</p>
+                </div>
+            </div>
+            <div class="arch-card fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/static.wixstatic.com/25882e1f027922a128cb79d49e818cbaa282947a.jpeg" alt="قصر الكثيري">
+                <div class="arch-card-overlay">
+                    <span class="location-tag">سيئون</span>
+                    <h3>قصر الكثيري</h3>
+                    <p>تحفة معمارية في وادي حضرموت، يجمع بين الفن اليمني الأصيل والتأثيرات الإسلامية في تصميم فريد.</p>
+                </div>
+            </div>
+            <div class="arch-card fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d7eb0536b7f8ef14f1e23f6c4bafc951aecb8cf8.jpg" alt="جبال اليمن">
+                <div class="arch-card-overlay">
+                    <span class="location-tag">الجبال</span>
+                    <h3>قرى الجبال المعلقة</h3>
+                    <p>قرى بنيت على قمم الجبال الشاهقة، تتحدى الطبيعة وتروي قصة شعب صامد عبر العصور.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Section -->
+    <section class="coffee-section" id="coffee">
+        <div class="coffee-content">
+            <div class="coffee-text fade-in">
+                <h2>موطن القهوة الأول</h2>
+                <p>من مرتفعات اليمن الخضراء، انطلقت حبوب البن لتحيط العالم. ميناء المخا التاريخي كان بوابة القهوة إلى العالم، حيث سُمّيت "موكا" على اسمه.</p>
+                <div class="coffee-highlight">
+                    "القهوة اليمنية... أول قهوة في التاريخ"
+                </div>
+                <p>منذ القرن الخامس عشر، كانت اليمن المصدر الوحيد للقهوة في العالم. مزارعو البن في جبال حراز وإب ورداع يحافظون على إرث يمتد لقرون.</p>
+            </div>
+            <div class="coffee-image fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/coffeegeek.com/c11ca09c5090263443bc21259cb46325f36e6ec0.jpg" alt="ميناء المخا التاريخي">
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section class="culture" id="culture">
+        <div class="section-header fade-in">
+            <h2>كنوز الثقافة اليمنية</h2>
+            <div class="ornament-line"></div>
+            <p>إرث بشري غني يمتد عبر آلاف السنين من الإبداع والجمال</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/ceb831e67cb305b30f776ba487efa3a7325bcf59.jpg" alt="الجبال الخضراء">
+                <div class="culture-item-overlay">
+                    <h4>الطبيعة الخلابة</h4>
+                    <span>جبال ووديان</span>
+                </div>
+            </div>
+            <div class="culture-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.shopify.com/6d022e09a416c8eb2ea9af8f786c3066d7d58d8f.jpg" alt="القهوة اليمنية">
+                <div class="culture-item-overlay">
+                    <h4>القهوة اليمنية</h4>
+                    <span>تراث عريق</span>
+                </div>
+            </div>
+            <div class="culture-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/d43d9392be1591aa6187de072d121be80c89beda.jpg" alt="النقوش الهندسية">
+                <div class="culture-item-overlay">
+                    <h4>الزخارف الهندسية</h4>
+                    <span>فن أصيل</span>
+                </div>
+            </div>
+            <div class="culture-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/95f07c480ffc96666df11f39fef614ebcf92d5c3.jpg" alt="الأزياء التقليدية">
+                <div class="culture-item-overlay">
+                    <h4>الأزياء التقليدية</h4>
+                    <span>هوية وتراث</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <p class="quote-text fade-in">
+            اليمن هي أرض التاريخ الحي، حيث كل حجر يروي قصة، وكل وادٍ يحفظ ذكرى، وكل جبل يشهد على عظمة شعب صنع حضارة لا تُنسى
+        </p>
+        <p class="quote-author fade-in">— من تراث اليمن العظيم</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-ornament"></div>
+        <div class="footer-name">محمد بن يسلم صالح بارويس</div>
+        <div class="footer-title">صانع هذا العمل</div>
+        <p class="footer-quote fade-in">
+            "إلى بلادي الحبيبة، أرض الإيمان والحكمة،<br>
+            حيث تلتقي السماء بالأرض في حضن التاريخ"
+        </p>
+        <div class="footer-bottom">
+            اليمن العظيمة © 2026 — تاريخ أمة
+        </div>
+    </footer>
+
+    <script>
+        // Loading Screen
+        setTimeout(() => {
+            document.getElementById('loadingScreen').classList.add('hidden');
+        }, 3500);
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax Effect on Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg');
+            if (heroBg && scrolled < window.innerHeight) {
+                heroBg.style.transform = `scale(1.1) translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
